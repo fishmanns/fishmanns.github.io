@@ -1,5 +1,7 @@
 # SmolVLAPolicy 架构
 
+[原文](../../VLA/smolvla.md)
+
 - **Configuration（模型配置）**
     
     - SmolVLAConfig：定义模型结构、输入输出及推理参数
@@ -22,9 +24,9 @@
         
 - **SmolVLAPolicy（策略模型）**
     
-    - **VLAFlowMatching（核心动作生成模型）**
+    - **[[VLAFlowMatching(核心动作生成模型)]]** 
         
-        - SmolVLMWithExpertModel：视觉语言主干与动作专家网络
+        - [[SmolVLMWithExpertModel]]：视觉语言主干与动作专家网络
             
             - Vision Encoder（SigLIP）
                 
