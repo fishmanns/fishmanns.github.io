@@ -11,17 +11,14 @@
             "id": "3c92e7eb66ef6d02",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "中国古代史/时间线.canvas",
-                "viewState": {
-                  "x": 271.6388797997594,
-                  "y": 972.3070677474296,
-                  "zoom": -0.9516847010895301
-                }
+                "file": "源码分析/SmolVLA/SmolVLA.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "时间线"
+              "icon": "lucide-file",
+              "title": "SmolVLA"
             }
           }
         ]
@@ -82,8 +79,7 @@
               "title": "书签"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
