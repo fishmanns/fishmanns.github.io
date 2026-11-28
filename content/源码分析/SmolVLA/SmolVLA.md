@@ -24,7 +24,7 @@
         
 - **SmolVLAPolicy（策略模型）**
     
-    - **[[VLAFlowMatching(核心动作生成模型)]]** 
+    - **[[VLAFlowMatching]]** 
         
         - [[SmolVLMWithExpertModel]]：视觉语言主干与动作专家网络
             
