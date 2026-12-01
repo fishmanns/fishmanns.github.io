@@ -314,3 +314,10 @@ MoE 的具体实现一般是 FFN 前,通过引进路由将输入引导至不同�
 
 **Auxiliary Load Balancing Loss(辅助负载均衡损失)**: 当某些专家的路由比例和 token 数量过大时,增加惩罚
 
+## position embedding
+
+为了解决 embedding 时丢失的位置信息,需要将位置编码进 embedding 中.
+
+一种方案是添加一个可学习的与位置相关的 embedding 到 token 原始的 embedding 中.问题在于输入时可能遇见的位置超过训练时最大的位置,导致对应 position embedding 错误
+
+最终使用数学上的方式,即对于任意长度的 token 都能给出一个有意义的 position embedding
