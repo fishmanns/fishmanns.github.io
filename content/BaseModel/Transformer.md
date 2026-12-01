@@ -145,7 +145,7 @@ k_1\\k_2\\ \vdots \\ k_n
 V=\begin{bmatrix}
 v_1\\v_2\\ \vdots \\ v_n
 \end{bmatrix}\\
-&其中 q_i,k_i 均为对应 token 向量,而 v_i 则是数值\\
+&其中 q_i,k_i,v_i均为对应 token 向量\\
 &QK^T=\begin{bmatrix}
 <q_1,k_1^T> & <q_1, k_2^T> & \cdots & <q_1, k_n^T> \\
 <q_2,k_1^T> & <q_2, k_2^T> & \cdots & <q_2, k_n^T> \\
@@ -261,3 +261,56 @@ masked attention 也叫 casual attention **不是CA(Cross Attention)**
 作用与训练数据,给定训练数据 *我喜欢吃苹果*
 
 当对序列 *我喜欢吃* 进行 decoder 并计算 loss,不将 *苹果* 当作唯一目标,而是将概率平摊至其他 token 比如 *香蕉*,*汽车*,但保证 *苹果* 是概率最大项
+
+
+# LLM
+
+## Transformer Variant
+
+### encoder only
+
+仅使用 encoder,典型 BERT 双向注意力
+
+encoder 主要集中于上下文的特征提取功能,所以 encoder only 的模型一般用于情绪分析等场所
+
+将任务作为 tokens 嵌入原文本比如 [CLS] 分类任务,然后经由 encoder 输出 embedding 向量,最后通过外接预测器完成特征提取
+
+**预训练**
+
+其训练过程通常使用**proxy task**
+
+MLM,将原文本破坏,构造为完型填空的形式,让 encoder 结合上下文给出遗漏信息
+
+NSP,给两句任意的句子,让 encoder 判断前后两句话是不是能衔接在一起
+
+**对指定下游任务 finetune**
+
+### decoder only
+
+仅使用 decoder 的模型,典型 GPT
+
+每次输出一个 token,并将输出 token 拼接至末尾,自循环不断往外吐 token,直到结束
+
+decoder only 也能做 encoder only 的任务,例如只需要将文本和一段情感分析的 prompt 丢进 decoder,也能完成任务
+
+### encoder+decoder vs decoder
+
+区别在于,encoder 中拥有双向的全局注意力,而 decoder 中仅拥有 casual 或者说在当前 token 之前的因果注意力
+
+但 decoder 相较于 encoder+decoder 架构更为简单,且 decoder 本质完成任务能力广泛,所以目前主流 GPT 架构仍使用 decoder only 
+
+## Expert Routing
+
+在 decoder 参数中,并不是所有部分都对解决问题有价值,有的部分过于冗余
+
+提出 **MoE(mixture of experts)**,在输入和各个参数模块(专家)间加入路由部分,通过评估输入,决定每个专家的占比 
+
+**Dense MoE**: 所有专家都参与路由,但是每个对占比不同
+**Sparse MoE**: 仅挑选部分专家激活,输出共同拼接完成
+
+MoE 的具体实现一般是 FFN 前,通过引进路由将输入引导至不同专家对应的 FFN
+
+**Routing Collapse(路由坍塌)**:decoder 将大部分的 token 交给某些专家,导致部分专家无法得到训练
+
+**Auxiliary Load Balancing Loss(辅助负载均衡损失)**: 当某些专家的路由比例和 token 数量过大时,增加惩罚
+
