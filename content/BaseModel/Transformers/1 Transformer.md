@@ -105,7 +105,7 @@ $$
 
 RNN 是一种神经网络,和普通的神经网络不同,它为每个时刻下的输入保存了一个隐藏状态,接着使用这个隐藏状态为下一个时刻当作输入,RNN 使得神经网络有了时间前后上的学习能力
 
-![RNN](../.assets/transformer/rnn.png)
+![RNN](../../.assets/transformer/rnn.png)
 
 RNN 的一个问题在于,面对时间序列过长的情况,很难从上一个隐藏状态中提取非常久远之前的信息
 
@@ -182,7 +182,7 @@ $$
 
 ## Transformer-Architecture
 
-![transformer](../.assets/transformer/transformer.png)
+![transformer](../../.assets/transformer/transformer.png)
 
 其结构主要由左侧的 encoder 和右侧的 decoder 组成
 
@@ -262,62 +262,3 @@ masked attention 也叫 casual attention **不是CA(Cross Attention)**
 
 当对序列 *我喜欢吃* 进行 decoder 并计算 loss,不将 *苹果* 当作唯一目标,而是将概率平摊至其他 token 比如 *香蕉*,*汽车*,但保证 *苹果* 是概率最大项
 
-
-# LLM
-
-## Transformer Variant
-
-### encoder only
-
-仅使用 encoder,典型 BERT 双向注意力
-
-encoder 主要集中于上下文的特征提取功能,所以 encoder only 的模型一般用于情绪分析等场所
-
-将任务作为 tokens 嵌入原文本比如 [CLS] 分类任务,然后经由 encoder 输出 embedding 向量,最后通过外接预测器完成特征提取
-
-**预训练**
-
-其训练过程通常使用**proxy task**
-
-MLM,将原文本破坏,构造为完型填空的形式,让 encoder 结合上下文给出遗漏信息
-
-NSP,给两句任意的句子,让 encoder 判断前后两句话是不是能衔接在一起
-
-**对指定下游任务 finetune**
-
-### decoder only
-
-仅使用 decoder 的模型,典型 GPT
-
-每次输出一个 token,并将输出 token 拼接至末尾,自循环不断往外吐 token,直到结束
-
-decoder only 也能做 encoder only 的任务,例如只需要将文本和一段情感分析的 prompt 丢进 decoder,也能完成任务
-
-### encoder+decoder vs decoder
-
-区别在于,encoder 中拥有双向的全局注意力,而 decoder 中仅拥有 casual 或者说在当前 token 之前的因果注意力
-
-但 decoder 相较于 encoder+decoder 架构更为简单,且 decoder 本质完成任务能力广泛,所以目前主流 GPT 架构仍使用 decoder only 
-
-## Expert Routing
-
-在 decoder 参数中,并不是所有部分都对解决问题有价值,有的部分过于冗余
-
-提出 **MoE(mixture of experts)**,在输入和各个参数模块(专家)间加入路由部分,通过评估输入,决定每个专家的占比 
-
-**Dense MoE**: 所有专家都参与路由,但是每个对占比不同
-**Sparse MoE**: 仅挑选部分专家激活,输出共同拼接完成
-
-MoE 的具体实现一般是 FFN 前,通过引进路由将输入引导至不同专家对应的 FFN
-
-**Routing Collapse(路由坍塌)**:decoder 将大部分的 token 交给某些专家,导致部分专家无法得到训练
-
-**Auxiliary Load Balancing Loss(辅助负载均衡损失)**: 当某些专家的路由比例和 token 数量过大时,增加惩罚
-
-## position embedding
-
-为了解决 embedding 时丢失的位置信息,需要将位置编码进 embedding 中.
-
-一种方案是添加一个可学习的与位置相关的 embedding 到 token 原始的 embedding 中.问题在于输入时可能遇见的位置超过训练时最大的位置,导致对应 position embedding 错误
-
-最终使用数学上的方式,即对于任意长度的 token 都能给出一个有意义的 position embedding
