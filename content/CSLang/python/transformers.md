@@ -54,4 +54,3 @@ model = AutoModelForCausalLM.from_pretrained("mistralai/Mistral-7B-v0.1")
 `DynamicCache` 类提供缓存管理
 
 `StaticCache` 类同样提供缓存管理,和 `DynamicCache` 不同的是,一个随缓存动态增长,一个限制了缓存最大空间
-

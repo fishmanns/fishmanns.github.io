@@ -252,6 +252,17 @@ masked attention 也叫 casual attention **不是CA(Cross Attention)**
 
 通俗来说,就是用不同 QKV 对同一个 embedding 计算,不同 QKV 可以看作对同一个事物不同性质下的考量
 
+**补充**: 多头注意力不是复制多个注意力头,而是由原来的一个注意力头得到的 QKV 矩阵进行切片得到隐藏维度更小的多个注意力头
+
+$$
+\begin{align}
+&给定一个 embedding: X\in R^{3\times 16} 代表其拥有 3 个 token,隐藏维度 16\\
+&则其 QKV \in R^{3\times 16},用[3,16]表示\\
+&现在经过一个 8 头的多头注意力,通过 QKV 切片得到[8,3,2]\\
+&即每个头下都是 QKV \in R^{3\times 2} 的注意力层
+\end{align}
+$$
+
 ### cross attention
 
 计算 QKV 时,本质上是利用上一层的隐藏层状态,和 attention 的转换矩阵生成 QKV
@@ -264,6 +275,12 @@ $$
 
 $$
 Q = XW_Q, K=EW_K,V=EW_V
+$$
+
+也有其他模型,比如 SmolVLA 中使用的就是将 VLM 中计算得到的 KV拿来重投影一次,这样可以利用上一层的 KV Cache
+
+$$
+Q = XW_Q, K=K_{VLA}W_K,V=V_{VLA}W_V
 $$
 
 ### dropout 

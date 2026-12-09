@@ -114,8 +114,8 @@ $$
 
 $$
 \begin{align}
-&post-norm: Normal(X+F(X))\\ 
-&pre-norm: X+Normal(F(X))\\
+&post-norm: Y=Normal(X+F(X))\\ 
+&pre-norm: Y=X+Normal(F(X))\\
 &这里 F(X) 指代的是注意力过程或 FFN 过程\\
 \end{align}
 $$
