@@ -252,6 +252,20 @@ masked attention 也叫 casual attention **不是CA(Cross Attention)**
 
 通俗来说,就是用不同 QKV 对同一个 embedding 计算,不同 QKV 可以看作对同一个事物不同性质下的考量
 
+### cross attention
+
+计算 QKV 时,本质上是利用上一层的隐藏层状态,和 attention 的转换矩阵生成 QKV
+
+$$
+Q = XW_Q, K=XW_K,V=XW_V
+$$
+
+交叉注意力保证查询项 Q 仍然来自上一层,但是 KV 来自 encoder 或者其他模型
+
+$$
+Q = XW_Q, K=EW_K,V=EW_V
+$$
+
 ### dropout 
 
 训练时生成一个掩码将某些输出项抹去,防止某些特征被学习后过拟合,用来得到更好的泛化可能
