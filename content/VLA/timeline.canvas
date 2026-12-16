@@ -1,0 +1,474 @@
+{
+"nodes": [
+{
+"id": "group-era1",
+"type": "group",
+"x": -40,
+"y": -430,
+"width": 1930,
+"height": 840,
+"color": "5",
+"label": "第一阶段 · 范式萌芽与概念奠基 (2022.05 – 2023.10)"
+},
+{
+"id": "group-era2",
+"type": "group",
+"x": 1930,
+"y": -430,
+"width": 2310,
+"height": 840,
+"color": "6",
+"label": "第二阶段 · 开源生态与连续动作革新 (2024.01 – 2024.11)"
+},
+{
+"id": "group-era3",
+"type": "group",
+"x": 4280,
+"y": -430,
+"width": 2690,
+"height": 840,
+"color": "2",
+"label": "第三阶段 · 快慢双系统与跨场景泛化 (2025.01 – 2025.12)"
+},
+{
+"id": "group-era4",
+"type": "group",
+"x": 7010,
+"y": -430,
+"width": 1550,
+"height": 840,
+"color": "4",
+"label": "第四阶段 · 全身自主与自进化闭环 (2026.01 – 2026.12)"
+},
+{
+"id": "node-root",
+"type": "text",
+"x": -460,
+"y": -160,
+"width": 360,
+"height": 320,
+"color": "5",
+"text": "## 具身智能 VLA 发展时间线\nVision-Language-Action (2022 – 2026)\n\n- 核心主线：从多模态离散序列建模，演进为高频连续流匹配、快慢双系统、全身控制与自进化闭环。\n- 图例说明：\n  - 🟡 金色卡片：时代分水岭级核心里程碑 (★)\n  - 🔵 青色区域：2022–2023 范式奠基\n  - 🟣 紫色区域：2024 开源与动作革新\n  - 🟠 橙色区域：2025 双系统与泛化突破\n  - 🟢 绿色区域：2026 全身自主与自进化"
+},
+{
+"id": "node-gato",
+"type": "text",
+"x": 0,
+"y": -340,
+"width": 330,
+"height": 250,
+"color": "5",
+"text": "### 2022.05 | Gato\n机构：DeepMind\n\n- 核心工作：单一 Decoder-only Transformer 将文本、图像、本体感知与力矩序列化为统一 Token 流，覆盖 604 项任务。\n- 意义：验证“通才多面手智能体”可统一语言与物理控制。"
+},
+{
+"id": "node-rt1",
+"type": "text",
+"x": 380,
+"y": 90,
+"width": 330,
+"height": 250,
+"color": "5",
+"text": "### 2022.12 | RT-1\n机构：Google Robotics\n\n- 核心工作：EfficientNet + TokenLearner 压缩视觉特征，将 7DoF 动作离散化为 256 桶，在 13 万条真机轨迹上训练。\n- 意义：开创现代机器人大规模数据驱动的 Transformer 模仿学习范式。"
+},
+{
+"id": "node-palme",
+"type": "text",
+"x": 760,
+"y": -340,
+"width": 330,
+"height": 250,
+"color": "5",
+"text": "### 2023.03 | PaLM-E (562B)\n机构：Google\n\n- 核心工作：将 ViT 视觉与连续物理传感器观测注入 540B PaLM 语言空间，实现端到端具身推理与规划。\n- 意义：证明大规模语言模型与物理传感器融合的正向迁移能力。"
+},
+{
+"id": "node-rt2",
+"type": "text",
+"x": 1140,
+"y": 90,
+"width": 330,
+"height": 250,
+"color": "3",
+"text": "### ★ 2023.07 | RT-2\n机构：Google DeepMind\n\n- 核心工作：正式提出 VLA 范式，将动作表示为文本字符串 Token 与大规模互联网图文数据协同微调。\n- 意义：历史分水岭，使机器人直接继承互联网 VLM 的语义常识推理。"
+},
+{
+"id": "node-oxe",
+"type": "text",
+"x": 1520,
+"y": -340,
+"width": 330,
+"height": 250,
+"color": "5",
+"text": "### 2023.10 | Open X-Embodiment\n机构：Google DeepMind + 33 机构\n\n- 核心工作：汇集 22 种异构机器人本体、527 项技能、超 100 万条真机轨迹，训练出 RT-1-X / RT-2-X。\n- 意义：打破数据孤岛，首次证实跨本体混合训练的正向迁移。"
+},
+{
+"id": "node-aloha",
+"type": "text",
+"x": 1970,
+"y": 90,
+"width": 330,
+"height": 250,
+"color": "6",
+"text": "### 2024.01 | Mobile ALOHA & ACT\n机构：Stanford University\n\n- 核心工作：低成本全身双臂移动遥操作硬件，结合 ACT（Action Chunking）一次性预测未来 k 步动作序列。\n- 意义：极大降低双臂精细操作数据采集门槛，引爆开源硬件生态。"
+},
+{
+"id": "node-octo",
+"type": "text",
+"x": 2350,
+"y": -340,
+"width": 330,
+"height": 250,
+"color": "6",
+"text": "### 2024.05 | Octo\n机构：UC Berkeley / Stanford 等\n\n- 核心工作：基于 80 万条 OXE 轨迹预训练的 93M 全开源策略，采用轻量级扩散动作头（Diffusion Head）。\n- 意义：首个可直接微调的开源跨本体预训练基座。"
+},
+{
+"id": "node-openvla",
+"type": "text",
+"x": 2730,
+"y": 90,
+"width": 330,
+"height": 250,
+"color": "3",
+"text": "### ★ 2024.06 | OpenVLA (7B)\n机构：Stanford / UC Berkeley / TRI\n\n- 核心工作：融合 DinoV2 + SigLIP 双视觉编码器与 Llama-2 7B，在 97 万条跨本体轨迹训练并支持 LoRA 微调。\n- 意义：开源 VLA 标杆，以 1/7 参数量超越 55B 闭源 RT-2-X。"
+},
+{
+"id": "node-rdt1b",
+"type": "text",
+"x": 3110,
+"y": -340,
+"width": 330,
+"height": 250,
+"color": "6",
+"text": "### 2024.09 | RDT-1B\n机构：清华大学 (Tsinghua)\n\n- 核心工作：1.2B 参数双臂扩散基础模型，设计物理可解释的统一动作空间兼容异构单/双臂本体。\n- 意义：显著提升叠衣、拧瓶盖等高难度双臂精细协同操作成功率。"
+},
+{
+"id": "node-pi0",
+"type": "text",
+"x": 3490,
+"y": 90,
+"width": 330,
+"height": 250,
+"color": "3",
+"text": "### ★ 2024.10 | π₀ (Pi-Zero)\n机构：Physical Intelligence (PI)\n\n- 核心工作：首创 VLM + Flow Matching 动作专家，以 50Hz 高频生成平滑连续关节动作块。\n- 意义：突破离散 Token 延迟瓶颈，首次实现叠干衣机衣物等超长程灵巧任务。"
+},
+{
+"id": "node-cogact",
+"type": "text",
+"x": 3870,
+"y": -340,
+"width": 330,
+"height": 250,
+"color": "6",
+"text": "### 2024.11 | CogACT & SpatialVLA\n机构：MSR / 智源等\n\n- 核心工作：CogACT 提出认知与动作组件化解耦；SpatialVLA 引入自中心 3D 空间位置编码（Ego3D）。\n- 意义：确立语义认知与运动控制解耦、注入三维几何先验的设计原则。"
+},
+{
+"id": "node-pi0fast",
+"type": "text",
+"x": 4320,
+"y": 90,
+"width": 330,
+"height": 250,
+"color": "2",
+"text": "### 2025.01 | π₀-FAST\n机构：Physical Intelligence\n\n- 核心工作：利用离散余弦变换（DCT）与 BPE 压缩高频连续动作轨迹，自回归训练提速 5 倍以上。\n- 意义：解决高采样率控制下动作 Token 序列冗余与训练低效痛点。"
+},
+{
+"id": "node-helix",
+"type": "text",
+"x": 4700,
+"y": -340,
+"width": 330,
+"height": 250,
+"color": "3",
+"text": "### ★ 2025.02 | Helix\n机构：Figure AI\n\n- 核心工作：首个面向人形机器人的快慢双系统 VLA（System 2 7–9Hz 推理 + System 1 200Hz 35DoF 灵巧控制）。\n- 意义：确立人形具身大脑双系统标准，实现双人形协同整理杂货。"
+},
+{
+"id": "node-grootn1",
+"type": "text",
+"x": 5080,
+"y": 90,
+"width": 330,
+"height": 250,
+"color": "2",
+"text": "### 2025.03 | NVIDIA Isaac GR00T N1\n机构：NVIDIA\n\n- 核心工作：全球首个开源人形通用基础模型，采用双系统架构并融合人类视频、Isaac Sim 仿真与真机数据。\n- 意义：加速人形开发者生态统一，验证合成数据带来超 40% 性能跃升。"
+},
+{
+"id": "node-pi05",
+"type": "text",
+"x": 5460,
+"y": -340,
+"width": 330,
+"height": 250,
+"color": "3",
+"text": "### ★ 2025.04 | π₀.₅ (Pi-Zero-Five)\n机构：Physical Intelligence\n\n- 核心工作：异构数据协同训练 + 高层语义子任务预测（Subtask Prediction），先推理子目标再流匹配执行。\n- 意义：首次突破未知陌生家庭（OOD）泛化壁垒，完成 15 分钟复杂家务。"
+},
+{
+"id": "node-gemini",
+"type": "text",
+"x": 5840,
+"y": 90,
+"width": 330,
+"height": 250,
+"color": "2",
+"text": "### 2025.05 | Gemini Robotics & ER\n机构：Google DeepMind\n\n- 核心工作：结合空间具身推理模型 ER 与端到端高频 VLA，攻克折纸狐狸、拉拉链等极高精细度灵巧任务。\n- 意义：展现基础大模型在三维物理空间几何推理上的深度跃迁。"
+},
+{
+"id": "node-smolvla",
+"type": "text",
+"x": 6220,
+"y": -340,
+"width": 330,
+"height": 250,
+"color": "2",
+"text": "### 2025.06 | SmolVLA & OpenVLA-OFT\n机构：Hugging Face / Stanford\n\n- 核心工作：SmolVLA 压缩至 450M 支持端侧异步部署；OpenVLA-OFT 并行连续解码吞吐提升 25 倍。\n- 意义：打破算力集群限制，使轻量化 VLA 普及至边缘设备。"
+},
+{
+"id": "node-vlarl",
+"type": "text",
+"x": 6600,
+"y": 90,
+"width": 330,
+"height": 250,
+"color": "2",
+"text": "### 2025.10 | VLA-RL / UniVLA / WorldVLA\n机构：学术界与开源社区\n\n- 核心工作：GRPO/PPO 强化学习后训练、无标签视频潜动作提取（UniVLA）以及世界模型-动作统一预测（WorldVLA）。\n- 意义：从单纯行为克隆迈向自我试错 RL 与物理动力学理解。"
+},
+{
+"id": "node-helix02",
+"type": "text",
+"x": 7050,
+"y": -340,
+"width": 330,
+"height": 250,
+"color": "3",
+"text": "### ★ 2026.01 | Helix 02\n机构：Figure AI\n\n- 核心工作：System 0 + 1 + 2 三层全身架构，引入大规模仿真 RL 训练的 System 0 全身平衡与步态控制器。\n- 意义：攻克人形移动底盘与灵巧双手割裂难题，实现行走-操作无缝协同。"
+},
+{
+"id": "node-grootn2",
+"type": "text",
+"x": 7430,
+"y": 90,
+"width": 330,
+"height": 250,
+"color": "4",
+"text": "### 2026.03 | GR00T N1.7 & N2 Preview\n机构：NVIDIA\n\n- 核心工作：N1.7 面向工业产线商用优化；N2 预览提出 World Action Model（世界动作模型），耦合未来物理状态预测。\n- 意义：配合 Jetson Thor 边缘算力推动工厂与商业规模化落地。"
+},
+{
+"id": "node-pi1",
+"type": "text",
+"x": 7810,
+"y": -340,
+"width": 330,
+"height": 250,
+"color": "4",
+"text": "### 2026.06 | π₁ / Hi & MolmoAct2\n机构：Physical Intelligence / Allen AI\n\n- 核心工作：Hi / π₁ 强化长程分层规划与异常恢复；MolmoAct2 推动“具身空间思维链（ACoT-VLA）”开源普及。\n- 意义：赋予机器人在物体滑落、遮挡等异常下的自主反思与重规划能力。"
+},
+{
+"id": "node-frontier",
+"type": "text",
+"x": 8190,
+"y": 90,
+"width": 330,
+"height": 250,
+"color": "3",
+"text": "### ★ 2026.12 | 前沿共识与闭环飞轮\n机构：2026 年底最新研究前沿\n\n- 核心方向：① 互联网无标注视频潜动作（Latent Action）预训练；② 显式 3D 几何解码与上下文学习（ICL）；③ 全自动 Real2Sim2Real 闭环自进化。\n- 意义：破解真机数据昂贵瓶颈，构建通用具身自进化引擎。"
+}
+],
+"edges": [
+{
+"id": "edge-root-0",
+"fromNode": "node-root",
+"fromSide": "right",
+"toNode": "node-gato",
+"toSide": "left",
+"color": "5",
+"label": "演进起点"
+},
+{
+"id": "edge-0-1",
+"fromNode": "node-gato",
+"fromSide": "bottom",
+"toNode": "node-rt1",
+"toSide": "top",
+"color": "5",
+"label": "2022.12"
+},
+{
+"id": "edge-1-2",
+"fromNode": "node-rt1",
+"fromSide": "top",
+"toNode": "node-palme",
+"toSide": "bottom",
+"color": "5",
+"label": "2023.03"
+},
+{
+"id": "edge-2-3",
+"fromNode": "node-palme",
+"fromSide": "bottom",
+"toNode": "node-rt2",
+"toSide": "top",
+"color": "3",
+"label": "2023.07 ★"
+},
+{
+"id": "edge-3-4",
+"fromNode": "node-rt2",
+"fromSide": "top",
+"toNode": "node-oxe",
+"toSide": "bottom",
+"color": "5",
+"label": "2023.10"
+},
+{
+"id": "edge-4-5",
+"fromNode": "node-oxe",
+"fromSide": "right",
+"toNode": "node-aloha",
+"toSide": "left",
+"color": "6",
+"label": "2024.01"
+},
+{
+"id": "edge-5-6",
+"fromNode": "node-aloha",
+"fromSide": "top",
+"toNode": "node-octo",
+"toSide": "bottom",
+"color": "6",
+"label": "2024.05"
+},
+{
+"id": "edge-6-7",
+"fromNode": "node-octo",
+"fromSide": "bottom",
+"toNode": "node-openvla",
+"toSide": "top",
+"color": "3",
+"label": "2024.06 ★"
+},
+{
+"id": "edge-7-8",
+"fromNode": "node-openvla",
+"fromSide": "top",
+"toNode": "node-rdt1b",
+"toSide": "bottom",
+"color": "6",
+"label": "2024.09"
+},
+{
+"id": "edge-8-9",
+"fromNode": "node-rdt1b",
+"fromSide": "bottom",
+"toNode": "node-pi0",
+"toSide": "top",
+"color": "3",
+"label": "2024.10 ★"
+},
+{
+"id": "edge-9-10",
+"fromNode": "node-pi0",
+"fromSide": "top",
+"toNode": "node-cogact",
+"toSide": "bottom",
+"color": "6",
+"label": "2024.11"
+},
+{
+"id": "edge-10-11",
+"fromNode": "node-cogact",
+"fromSide": "right",
+"toNode": "node-pi0fast",
+"toSide": "left",
+"color": "2",
+"label": "2025.01"
+},
+{
+"id": "edge-11-12",
+"fromNode": "node-pi0fast",
+"fromSide": "top",
+"toNode": "node-helix",
+"toSide": "bottom",
+"color": "3",
+"label": "2025.02 ★"
+},
+{
+"id": "edge-12-13",
+"fromNode": "node-helix",
+"fromSide": "bottom",
+"toNode": "node-grootn1",
+"toSide": "top",
+"color": "2",
+"label": "2025.03"
+},
+{
+"id": "edge-13-14",
+"fromNode": "node-grootn1",
+"fromSide": "top",
+"toNode": "node-pi05",
+"toSide": "bottom",
+"color": "3",
+"label": "2025.04 ★"
+},
+{
+"id": "edge-14-15",
+"fromNode": "node-pi05",
+"fromSide": "bottom",
+"toNode": "node-gemini",
+"toSide": "top",
+"color": "2",
+"label": "2025.05"
+},
+{
+"id": "edge-15-16",
+"fromNode": "node-gemini",
+"fromSide": "top",
+"toNode": "node-smolvla",
+"toSide": "bottom",
+"color": "2",
+"label": "2025.06"
+},
+{
+"id": "edge-16-17",
+"fromNode": "node-smolvla",
+"fromSide": "bottom",
+"toNode": "node-vlarl",
+"toSide": "top",
+"color": "2",
+"label": "2025.10"
+},
+{
+"id": "edge-17-18",
+"fromNode": "node-vlarl",
+"fromSide": "right",
+"toNode": "node-helix02",
+"toSide": "left",
+"color": "3",
+"label": "2026.01 ★"
+},
+{
+"id": "edge-18-19",
+"fromNode": "node-helix02",
+"fromSide": "bottom",
+"toNode": "node-grootn2",
+"toSide": "top",
+"color": "4",
+"label": "2026.03"
+},
+{
+"id": "edge-19-20",
+"fromNode": "node-grootn2",
+"fromSide": "top",
+"toNode": "node-pi1",
+"toSide": "bottom",
+"color": "4",
+"label": "2026.06"
+},
+{
+"id": "edge-20-21",
+"fromNode": "node-pi1",
+"fromSide": "bottom",
+"toNode": "node-frontier",
+"toSide": "top",
+"color": "3",
+"label": "2026.12 ★"
+}
+]
+}
